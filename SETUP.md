@@ -28,7 +28,7 @@ dart format .
 ```
 
 ### Code Generation
-Your stack relies on code generation (Firebase, etc.). Run the following command right away to generate the necessary files:
+The Drift database uses generated table accessors. Run the following command after fetching packages:
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
@@ -118,24 +118,28 @@ Your project relies on `flutter_dotenv` to load secrets.
 
 ---
 
-## 6. 💾 Local Storage (Hive)
+## 6. 💾 Local Storage (Drift)
 
-*(No local storage (Hive) selected for this project)*
+Drift stores cached learning records, the sync cursor, and queued offline mutations in SQLite.
 
 ---
 
 ## 7. ☁️ Backend Connections
 
-You chose **Firebase** as your backend architecture.
+The app uses the LMS REST API. The default base URL is `https://jobs-task-api.bornocode.com/api/v1`.
+To configure the API and FCM client, copy `.env.example` to `.env` and fill the Firebase client values from your Firebase project settings:
 
-**Initialize Firebase natively:**
-1. Ensure the [Firebase CLI](https://firebase.google.com/docs/cli) is installed and logged in (`firebase login`).
-2. Run the secure configuration tool:
-```bash
-dart pub global activate flutterfire_cli
-flutterfire configure
+```env
+API_BASE_URL=https://jobs-task-api.bornocode.com/api/v1
+FIREBASE_API_KEY=...
+FIREBASE_APP_ID=...
+FIREBASE_MESSAGING_SENDER_ID=...
+FIREBASE_PROJECT_ID=...
 ```
-3. This generates `lib/firebase_options.dart`. Your integration is already set up in `lib/src/app.dart` or `lib/main.dart` to securely initialize using this file!
+
+For the demo API, use `student@lms.test` / `password123`. Access and refresh tokens are stored in platform secure storage. Firebase is used only for FCM delivery; notification history and read state come from the LMS API. The app registers an authorized device at `PUT /me/device` after sign-in and after FCM token rotation.
+
+Before enabling push delivery, register the Android and iOS app identifiers in Firebase and configure the platform push credentials. On iOS, upload an APNs authentication key to Firebase. The backend also needs its FCM service account configured; client credentials cannot replace that server setup. The notification settings page asks for OS permission only after the student chooses **Enable push notifications**.
 
 ---
 

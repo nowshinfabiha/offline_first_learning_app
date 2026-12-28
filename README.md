@@ -7,7 +7,9 @@ Generated with the Flutter Scaffolding Wizard.
 - Onboarding presentation starter
 - Routing scaffold using `go_router`
 - State: riverpod
-- Backend: firebase
+- Backend: custom LMS REST API (Dio)
+- Offline storage: Drift / SQLite with a pending mutation queue
+- Push delivery: Firebase Cloud Messaging (FCM); notification records stay in the LMS API
 
 ## Getting started
 

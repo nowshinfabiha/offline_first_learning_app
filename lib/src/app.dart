@@ -16,7 +16,7 @@ class App extends StatelessWidget {
 
   Widget _buildMaterialApp(BuildContext context) {
     return MaterialApp.router(
-      title: 'flutter_codebase',
+      title: 'offline_first_learning_app',
       debugShowCheckedModeBanner: false,
       theme: buildLightTheme(primaryColorHex: '#6750A4'),
       darkTheme: buildDarkTheme(primaryColorHex: '#6750A4'),

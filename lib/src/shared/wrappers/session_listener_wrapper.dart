@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'package:flutter_codebase/src/imports/core_imports.dart';
 import 'package:flutter_codebase/src/imports/packages_imports.dart';
 
 import 'package:flutter_codebase/src/features/auth/presentation/providers/session_provider.dart';
-
+import 'package:flutter_codebase/src/features/notifications/presentation/providers/notifications_provider.dart';
 
 class SessionListenerWrapper extends ConsumerWidget {
   final Widget child;
@@ -10,6 +11,9 @@ class SessionListenerWrapper extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(openedPushMessagesProvider, (previous, next) {
+      if (next is AsyncData) context.push(AppRoutes.notifications);
+    });
     ref.listen<SessionState>(sessionProvider, (prev, next) {
       AppLogger.provider(
         'Session state changed',
@@ -25,9 +29,11 @@ class SessionListenerWrapper extends ConsumerWidget {
         case SessionUnknown():
           break;
         case SessionAuthenticated():
+          unawaited(FirebaseNotificationService.instance.setSignedIn(true));
           FlutterNativeSplash.remove();
           context.go(AppRoutes.home);
         case SessionUnauthenticated():
+          unawaited(FirebaseNotificationService.instance.setSignedIn(false));
           FlutterNativeSplash.remove();
           context.go(AppRoutes.onboarding);
       }

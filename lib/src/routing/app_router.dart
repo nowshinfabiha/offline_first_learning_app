@@ -1,4 +1,5 @@
 import '../features/notifications/presentation/screens/notifications_screen.dart';
+import '../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../features/splash/presentation/pages/splash_page.dart';
 import '../imports/imports.dart';
 import '../middleware/middleware.dart';

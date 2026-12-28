@@ -58,7 +58,7 @@ class _SplashPageState extends State<SplashPage>
 
     // Maintain a pleasant minimum splash duration.
     await Future.delayed(
-      const Duration(milliseconds: 1200),
+      const Duration(milliseconds: 2400),
     );
 
     if (!mounted) return;

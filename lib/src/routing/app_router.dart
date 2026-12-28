@@ -1,25 +1,19 @@
-import 'package:flutter/widgets.dart';
-import 'package:go_router/go_router.dart';
-import 'package:flutter_codebase/src/middleware/app_route_observer.dart';
-import 'package:flutter_codebase/src/routing/global_navigator.dart';
-import 'package:flutter_codebase/src/routing/app_routes.dart';
+import '../features/notifications/presentation/screens/notifications_screen.dart';
+import '../features/splash/presentation/pages/splash_page.dart';
+import '../imports/imports.dart';
+import '../middleware/middleware.dart';
 
-import 'package:flutter_codebase/src/features/auth/presentation/screens/login_screen.dart';
-import 'package:flutter_codebase/src/features/auth/presentation/screens/signup_screen.dart';
-import 'package:flutter_codebase/src/features/auth/presentation/screens/forgot_password_screen.dart';
-
-import 'package:flutter_codebase/src/features/home/presentation/screens/home_page.dart';
-import 'package:flutter_codebase/src/features/notifications/presentation/screens/notifications_screen.dart';
-import 'package:flutter_codebase/src/features/onboarding/presentation/screens/onboarding_page.dart';
-
-import 'package:flutter_codebase/src/shared/widgets/ui/ui_showcase_screen.dart';
-import 'package:flutter/foundation.dart';
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
-  initialLocation: AppRoutes.onboarding,
+  initialLocation: AppRoutes.splash,
   observers: <NavigatorObserver>[AppRouteObserver()],
   routes: <RouteBase>[
+    GoRoute(
+      path: AppRoutes.splash,
+      name: 'splash',
+      builder: (context, state) => const SplashPage(),
+    ),
     GoRoute(
       path: AppRoutes.onboarding,
       name: 'onboarding',
